@@ -14,7 +14,9 @@ import { supabase, supabaseReady } from "@/lib/supabase/client";
 import { SIZE_PRESETS, TEMPLATES } from "@/lib/templates";
 import type { Design } from "@/lib/types";
 
-const GROUPS = ["Sosyal medya", "Sunum ve baskı", "UI/UX"];
+const GROUPS = [...new Set(SIZE_PRESETS.map((p) => p.group))];
+const CATEGORIES = ["Tümü", ...new Set(TEMPLATES.map((t) => t.category))];
+type Sort = "yeni" | "eski" | "ad";
 
 export default function Home() {
   const router = useRouter();
@@ -22,6 +24,8 @@ export default function Home() {
   const [designs, setDesigns] = useState<Design[] | null>(null);
   const [guestCount, setGuestCount] = useState(0);
   const [query, setQuery] = useState("");
+  const [sort, setSort] = useState<Sort>("yeni");
+  const [category, setCategory] = useState("Tümü");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [group, setGroup] = useState(GROUPS[0]);
@@ -89,7 +93,10 @@ export default function Home() {
     await refresh();
   });
 
-  const shown = designs?.filter((d) => d.name.toLocaleLowerCase("tr").includes(query.toLocaleLowerCase("tr")));
+  const shown = designs
+    ?.filter((d) => d.name.toLocaleLowerCase("tr").includes(query.toLocaleLowerCase("tr")))
+    .sort((a, b) => sort === "ad" ? a.name.localeCompare(b.name, "tr") : sort === "eski" ? a.updatedAt.localeCompare(b.updatedAt) : b.updatedAt.localeCompare(a.updatedAt));
+  const templates = TEMPLATES.filter((t) => category === "Tümü" || t.category === category);
 
   return (
     <div className="min-h-screen">
@@ -171,10 +178,15 @@ export default function Home() {
         <section aria-labelledby="tasarimlarim">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 id="tasarimlarim" className="font-display text-3xl">Tasarımlarım</h2>
+            <div className="flex flex-wrap items-center gap-2">
+            <select className="field !w-auto !rounded-full !py-2" aria-label="Sırala" value={sort} onChange={(e) => setSort(e.target.value as Sort)}>
+              <option value="yeni">En son düzenlenen</option><option value="eski">En eski</option><option value="ad">Ada göre</option>
+            </select>
             <label className="relative">
               <Search size={15} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#6d6654]" />
               <input className="field !w-64 !rounded-full !py-2 !pl-9" placeholder="Adına göre ara" aria-label="Tasarımlarda ara" value={query} onChange={(e) => setQuery(e.target.value)} />
             </label>
+            </div>
           </div>
           {!shown ? <p className="mt-4">Yükleniyor…</p> : !shown.length ? (
             <p className="mt-4 rounded-2xl border-2 border-dashed border-tas p-8 text-center">{query ? "Bu adla bir tasarım yok." : "Henüz tasarımın yok. Yukarıdan bir ölçü seç ya da aşağıdan bir şablonla başla."}</p>
@@ -204,12 +216,23 @@ export default function Home() {
         {/* Şablonlar */}
         <section aria-labelledby="sablonlar">
           <h2 id="sablonlar" className="font-display text-3xl">Şablonlar</h2>
-          <p className="mt-1 text-sm text-[#6d6654]">Bir şablonla başla; her yazıyı, rengi ve şekli değiştirebilirsin.</p>
+          <p className="mt-1 text-sm text-[#6d6654]">{TEMPLATES.length} şablon. Her yazıyı, rengi ve şekli değiştirebilirsin.</p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {CATEGORIES.map((c) => (
+              <button key={c} onClick={() => setCategory(c)} aria-pressed={c === category}
+                className={`rounded-full border px-3.5 py-1 text-sm font-bold ${c === category ? "border-lacivert bg-lacivert text-fildisi" : "border-tas bg-white hover:border-altin"}`}>{c}</button>
+            ))}
+          </div>
           <div className="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {TEMPLATES.map((t) => <TemplateCard key={t.id} t={t} onPick={() => open(() => createFromTemplate(t.id))} />)}
+            {templates.map((t) => <TemplateCard key={t.id} t={t} onPick={() => open(() => createFromTemplate(t.id))} />)}
           </div>
         </section>
       </main>
+
+      <footer className="border-t border-tas px-5 py-8 text-center text-sm text-[#6d6654]">
+        <p className="flex items-center justify-center gap-2"><Mark size={18} /> Üsküdar, Boğaz&apos;ın Anadolu yakasından bir tasarım aracı.</p>
+        <p className="mt-1">Developer <span className="font-bold text-lacivert">cnKy</span></p>
+      </footer>
 
       {rename && (
         <Modal title="Tasarımın adı" onClose={() => setRename(null)}>

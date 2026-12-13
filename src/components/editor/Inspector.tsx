@@ -6,7 +6,7 @@ import {
   CaseUpper, FlipHorizontal2, FlipVertical2, Lock, Unlock, Copy, Trash2, ArrowUp, ArrowDown,
 } from "lucide-react";
 import { ColorInput, IconButton, NumberInput, Section, Slider } from "./controls";
-import { FONTS } from "@/lib/fonts";
+import { FONT_GROUPS } from "@/lib/fonts";
 import { NO_FILTERS } from "@/lib/factory";
 import { toCss } from "@/lib/css";
 import { PALETTES } from "@/lib/library";
@@ -128,7 +128,7 @@ export default function Inspector() {
         <Section title="Metin">
           {single && <textarea className="field" rows={3} aria-label="Metin içeriği" value={el.text} onChange={(e) => set({ text: e.target.value, name: e.target.value.slice(0, 24) || "Metin" }, "text")} />}
           <select className="field" aria-label="Yazı tipi" value={el.fontFamily} onChange={(e) => set({ fontFamily: e.target.value }, "font")}>
-            {FONTS.map((x) => <option key={x} value={x} style={{ fontFamily: x }}>{x}</option>)}
+            {FONT_GROUPS.map((g) => <optgroup key={g.group} label={g.group}>{g.fonts.map((x) => <option key={x} value={x} style={{ fontFamily: x }}>{x}</option>)}</optgroup>)}
           </select>
           <div className="grid grid-cols-2 gap-2">
             <NumberInput label="Boyut" min={4} max={1000} value={el.fontSize!} onChange={(fontSize) => set({ fontSize }, "fs")} />

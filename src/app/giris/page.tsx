@@ -125,6 +125,7 @@ export default function Login() {
               </div>
             </>
           )}
+          <p className="mt-10 text-center text-xs text-[#6d6654]">Developer <span className="font-bold text-lacivert">cnKy</span></p>
         </div>
       </div>
     </main>

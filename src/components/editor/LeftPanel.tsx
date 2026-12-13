@@ -5,8 +5,8 @@ import {
   Square, Circle, Triangle, Star, Minus, MoveRight, Hexagon,
 } from "lucide-react";
 import { PageContent, PageThumb } from "@/components/render/PageSvg";
-import { cloneDoc, makeEl, solid } from "@/lib/factory";
-import { FONT_PAIRS, ICONS, MOTIFS, PALETTES, TEXT_STYLES, UI_KIT, vectorEl } from "@/lib/library";
+import { cloneDoc, linear, makeEl, solid } from "@/lib/factory";
+import { FONT_PAIRS, GRADIENTS, ICONS, MOTIFS, PALETTES, TEXT_STYLES, UI_KIT, vectorEl } from "@/lib/library";
 import { TEMPLATES } from "@/lib/templates";
 import { unionBounds } from "@/lib/geometry";
 import { useEditor } from "@/store/editor";
@@ -55,6 +55,8 @@ export default function LeftPanel({ tab, setTab, repo, assets, upload, removeAss
   const st = useEditor.getState();
   const page = design.doc.pages[pageIndex];
   const [dragId, setDragId] = useState<string | null>(null);
+  const [tplCat, setTplCat] = useState("Tümü");
+  const [find, setFind] = useState("");
 
   useEffect(() => {
     if (tab !== "cizim" && useEditor.getState().tool === "draw") useEditor.getState().set({ tool: "select" });
@@ -101,8 +103,15 @@ export default function LeftPanel({ tab, setTab, repo, assets, upload, removeAss
       {tab && (
         <aside className="scroll-ince absolute inset-x-0 bottom-[60px] z-30 max-h-[45%] overflow-y-auto border-t border-tas bg-fildisi p-3 shadow-xl md:static md:max-h-none md:w-[268px] md:shrink-0 md:border-r md:border-t-0 md:shadow-none">
           {tab === "sablon" && (
+            <>
+            <input className="field mb-2" placeholder="Şablon ara" aria-label="Şablon ara" value={find} onChange={(e) => setFind(e.target.value)} />
+            <div className="mb-2 flex flex-wrap gap-1">
+              {["Tümü", ...new Set(TEMPLATES.map((t) => t.category))].map((c) => (
+                <button key={c} aria-pressed={c === tplCat} onClick={() => setTplCat(c)} className={`rounded-full border px-2 py-0.5 text-[11px] font-bold ${c === tplCat ? "border-lacivert bg-lacivert text-fildisi" : "border-tas bg-white"}`}>{c}</button>
+              ))}
+            </div>
             <div className="grid grid-cols-2 gap-2">
-              {TEMPLATES.map((t) => {
+              {TEMPLATES.filter((t) => (tplCat === "Tümü" || t.category === tplCat) && t.name.toLocaleLowerCase("tr").includes(find.toLocaleLowerCase("tr"))).map((t) => {
                 const d = t.build();
                 return (
                   <button key={t.id} onClick={() => applyTemplate(t.id)} className="rounded-lg border border-tas bg-white p-1.5 text-left hover:border-altin">
@@ -112,6 +121,7 @@ export default function LeftPanel({ tab, setTab, repo, assets, upload, removeAss
                 );
               })}
             </div>
+            </>
           )}
 
           {tab === "oge" && (
@@ -125,6 +135,14 @@ export default function LeftPanel({ tab, setTab, repo, assets, upload, removeAss
                   ["Altıgen", Hexagon, () => makeEl("polygon", { width: unit, height: unit, sides: 6 })],
                   ["Yıldız", Star, () => makeEl("star", { width: unit, height: unit })],
                   ["Sekizli yıldız", Star, () => makeEl("star", { name: "Sekizli yıldız", width: unit, height: unit, sides: 8 })],
+                  ["Beşgen", Hexagon, () => makeEl("polygon", { name: "Beşgen", width: unit, height: unit, sides: 5 })],
+                  ["Sekizgen", Hexagon, () => makeEl("polygon", { name: "Sekizgen", width: unit, height: unit, sides: 8 })],
+                  ["Eşkenar dörtgen", Square, () => makeEl("polygon", { name: "Eşkenar dörtgen", width: unit, height: unit, sides: 4 })],
+                  ["Yuvarlak köşeli", Square, () => makeEl("rect", { name: "Yuvarlak köşeli", width: unit * 1.3, height: unit, radius: unit * 0.18 })],
+                  ["Kapsül", Square, () => makeEl("rect", { name: "Kapsül", width: unit * 1.6, height: unit * 0.5, radius: unit * 0.25 })],
+                  ["Çok köşeli yıldız", Star, () => makeEl("star", { name: "Çok köşeli yıldız", width: unit, height: unit, sides: 12 })],
+                  ["Kesikli çizgi", Minus, () => makeEl("line", { name: "Kesikli çizgi", width: unit * 1.5, dash: 12 })],
+                  ["Çift ok", MoveRight, () => makeEl("line", { name: "Çift ok", width: unit * 1.5, arrowStart: true, arrowEnd: true })],
                   ["Çizgi", Minus, () => makeEl("line", { width: unit * 1.5 })],
                   ["Ok", MoveRight, () => makeEl("line", { name: "Ok", width: unit * 1.5, arrowEnd: true })],
                 ] as const).map(([name, Icon, make]) => (
@@ -232,6 +250,17 @@ export default function LeftPanel({ tab, setTab, repo, assets, upload, removeAss
           {tab === "marka" && (
             <>
               <p className="mb-3 text-xs text-[#6d6654]">Bir renge tıkla: seçili öğe, seçim yoksa arka plan boyanır.</p>
+              <Heading>Renk geçişleri</Heading>
+              <div className="grid grid-cols-3 gap-2">
+                {GRADIENTS.map(([n, from, to, angle]) => (
+                  <button key={n} title={n} aria-label={`${n} geçişi`} className="h-12 rounded-md border border-tas text-[10px] font-bold text-white drop-shadow"
+                    style={{ background: `linear-gradient(${angle}deg, ${from}, ${to})` }}
+                    onClick={() => {
+                      if (selection.length) st.update(selection, { fill: linear(from, to, angle) });
+                      else { st.checkpoint(); st.setPage((pg) => ({ ...pg, background: linear(from, to, angle) })); }
+                    }}>{n}</button>
+                ))}
+              </div>
               {PALETTES.map((p) => (
                 <div key={p.name}>
                   <Heading>{p.name}</Heading>

@@ -14,6 +14,19 @@ export const MOTIFS: Vector[] = [
   { name: "Martı", viewBox: [100, 40], d: "M0 26C16 2 36 2 50 24 64 2 84 2 100 26 82 14 66 16 50 40 34 16 18 14 0 26z" },
   { name: "Kubbe ve minare", viewBox: [160, 120], d: "M18 4l5 16v100H13V20zM142 4l5 16v100h-10V20zM80 16h2v12c24 4 40 22 40 46H40c0-24 16-42 40-46zM34 74h94v8H34zM40 82h82v38H92v-18c0-16-22-16-22 0v18H40z" },
   { name: "Vapur", viewBox: [140, 80], d: "M58 6h14v18H58zM30 24h72v18H30zM38 29v8h8v-8zM54 29v8h8v-8zM70 29v8h8v-8zM86 29v8h8v-8zM6 46h130l-18 24H24zM0 76c12 0 12-5 23-5s12 5 23 5 12-5 24-5 12 5 23 5 12-5 24-5 12 5 23 5v4c-12 0-12-5-23-5s-12 5-24 5-12-5-23-5-12 5-24 5-12-5-23-5-11 5-23 5z" },
+  { name: "Galata Kulesi", viewBox: [60, 130], d: "M30 2l16 38H14zM12 40h36v8H12zM16 48h28l3 82H13zM24 64h12v14H24zM24 90h12v14H24z" },
+  { name: "Çay bardağı", viewBox: [60, 90], d: "M10 14h40c0 34-6 56-20 56S10 48 10 14zM2 76h56v6H2zM26 0c-4 4 4 6 0 10M34 0c-4 4 4 6 0 10" },
+  { name: "Selvi", viewBox: [60, 130], d: "M30 0c14 22 22 50 22 80 0 22-9 36-22 36S8 102 8 80C8 50 16 22 30 0zM28 114h4v16h-4z" },
+  { name: "Boğaz Köprüsü", viewBox: [200, 80], d: "M22 0h6v72h-6zM172 0h6v72h-6zM0 66h200v7H0zM25 6C70 62 130 62 175 6l-1-4C130 50 70 50 26 2zM60 48h2v18h-2zM90 54h2v12h-2zM108 54h2v12h-2zM138 48h2v18h-2z" },
+  { name: "Hilal ve yıldız", viewBox: [100, 100], d: "M62 4a48 48 0 1 0 0 92A40 40 0 1 1 62 4zM80 36l4 11h11l-9 7 3 11-9-7-9 7 3-11-9-7h11z" },
+  { name: "Çiçek", viewBox: [100, 100], d: "M50 50Q68.0 23.6 50.0 2.0Q32.0 23.6 50 50zM50 50Q81.4 44.1 83.9 16.1Q55.9 18.6 50 50zM50 50Q76.4 68.0 98.0 50.0Q76.4 32.0 50 50zM50 50Q55.9 81.4 83.9 83.9Q81.4 55.9 50 50zM50 50Q32.0 76.4 50.0 98.0Q68.0 76.4 50 50zM50 50Q18.6 55.9 16.1 83.9Q44.1 81.4 50 50zM50 50Q23.6 32.0 2.0 50.0Q23.6 68.0 50 50zM50 50Q44.1 18.6 16.1 16.1Q18.6 44.1 50 50z" },
+  { name: "Çini yıldızı", viewBox: [100, 100], d: "M50.0 2.0L57.8 21.0L74.0 8.4L71.2 28.8L91.6 26.0L79.0 42.2L98.0 50.0L79.0 57.8L91.6 74.0L71.2 71.2L74.0 91.6L57.8 79.0L50.0 98.0L42.2 79.0L26.0 91.6L28.8 71.2L8.4 74.0L21.0 57.8L2.0 50.0L21.0 42.2L8.4 26.0L28.8 28.8L26.0 8.4L42.2 21.0z" },
+  { name: "Işık huzmesi", viewBox: [100, 100], d: "M50.0 36.0L46.7 2.1L53.3 2.1zM55.4 37.1L65.2 4.5L71.4 7.0zM59.9 40.1L81.5 13.8L86.2 18.5zM62.9 44.6L93.0 28.6L95.5 34.8zM64.0 50.0L97.9 46.7L97.9 53.3zM62.9 55.4L95.5 65.2L93.0 71.4zM59.9 59.9L86.2 81.5L81.5 86.2zM55.4 62.9L71.4 93.0L65.2 95.5zM50.0 64.0L53.3 97.9L46.7 97.9zM44.6 62.9L34.8 95.5L28.6 93.0zM40.1 59.9L18.5 86.2L13.8 81.5zM37.1 55.4L7.0 71.4L4.5 65.2zM36.0 50.0L2.1 53.3L2.1 46.7zM37.1 44.6L4.5 34.8L7.0 28.6zM40.1 40.1L13.8 18.5L18.5 13.8zM44.6 37.1L28.6 7.0L34.8 4.5z" },
+  { name: "Üsküdar kedisi", viewBox: [100, 90], d: "M16 8l16 16c12-5 24-5 36 0L84 8l4 30c6 10 4 24-6 32-10 8-22 12-32 12S28 78 18 70C8 62 6 48 12 38zM34 40a5 5 0 1 0 0 .1zM66 40a5 5 0 1 0 0 .1zM46 54h8l-4 6z" },
+  { name: "Kemerli pencere", viewBox: [60, 100], d: "M0 100V40C0 20 14 8 30 0c16 8 30 20 30 40v60zM8 96h44V42c0-14-8-24-22-32-14 8-22 18-22 32z" },
+  { name: "Yelkenli", viewBox: [100, 100], d: "M48 4v66H10zM54 20c20 12 32 30 36 50H54zM8 78h84l-12 16H20z" },
+  { name: "Balık", viewBox: [100, 60], d: "M2 30C20 6 56 2 78 22l20-14v44L78 38C56 58 20 54 2 30z" },
+  { name: "Yaprak", viewBox: [80, 100], d: "M40 0c30 20 40 50 28 76-8 14-20 20-28 24-8-4-20-10-28-24C0 50 10 20 40 0z" },
   { name: "Güneş ışınları", viewBox: [100, 100], d: "M50 30a20 20 0 1 1 0 40 20 20 0 0 1 0-40zM47 0h6v22h-6zM47 78h6v22h-6zM0 47h22v6H0zM78 47h22v6H78zM13 17l4-4 16 15-4 5zM67 72l5-5 15 16-4 4zM13 83l16-16 4 5-16 15zM67 28l16-15 4 4-15 16z" },
 ];
 
@@ -34,6 +47,25 @@ export const ICONS: Vector[] = [
   ["Oynat", "M7 4l13 8-13 8z"],
   ["Konuşma balonu", "M12 3c5.500 0 10 3.600 10 8s-4.500 8-10 8c-1 0-2-.100-2.900-.400L4 21l1.400-4.200C3.300 15.300 2 13.300 2 11c0-4.400 4.500-8 10-8z"],
   ["Menü", "M3 5h18v2.500H3zM3 10.800h18v2.400H3zM3 16.500h18V19H3z"],
+  ["Yıldız", "M12 2l3.100 6.300 6.900 1-5 4.900 1.200 6.900L12 17.800 5.800 21.100 7 14.200 2 9.300l6.900-1z"],
+  ["E-posta", "M3 5h18v2.200l-9 5.600-9-5.600zM3 10l9 5.600 9-5.600V19H3z"],
+  ["Telefon", "M6.600 10.800a15 15 0 0 0 6.600 6.600l2.200-2.200a1 1 0 0 1 1-.25c1.100.37 2.300.57 3.600.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.500a1 1 0 0 1 1 1c0 1.250.2 2.450.57 3.600a1 1 0 0 1-.25 1z"],
+  ["İndir", "M5 20h14v-2H5zM19 9h-4V3H9v6H5l7 7z"],
+  ["Yükle", "M5 20h14v-2H5zM5 11h4v6h6v-6h4l-7-7z"],
+  ["Kapat", "M6.400 5L12 10.600 17.600 5 19 6.400 13.400 12 19 17.600 17.600 19 12 13.400 6.400 19 5 17.600 10.600 12 5 6.400z"],
+  ["Bayrak", "M5 3h2v18H5zM8 4h11l-2.500 4.500L19 13H8z"],
+  ["Kalem", "M3 17.250V21h3.750L17.810 9.940l-3.750-3.750zM20.710 7.040a1 1 0 0 0 0-1.410l-2.340-2.340a1 1 0 0 0-1.410 0l-1.830 1.830 3.750 3.750z"],
+  ["Müzik", "M12 3v10.550A4 4 0 1 0 14 17V7h4V3z"],
+  ["Elmas", "M12 2l9 8-9 12L3 10z"],
+  ["Bulut", "M19 18H7a5 5 0 0 1-.7-9.950A6 6 0 0 1 18 9a4.500 4.500 0 0 1 1 9z"],
+  ["Ay", "M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z"],
+  ["Güneş", "M12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zM11 1h2v3h-2zM11 20h2v3h-2zM1 11h3v2H1zM20 11h3v2h-3zM4.200 5.600l1.400-1.400 2.100 2.100-1.400 1.400zM16.300 17.700l1.400-1.400 2.100 2.100-1.400 1.400zM4.200 18.400l2.100-2.100 1.400 1.400-2.100 2.100zM16.300 6.300l2.100-2.100 1.400 1.400-2.100 2.100z"],
+  ["Sepet", "M3 3h3l.8 3H21l-2 9H8.500L8 17h12v2H6l1.500-3L4.200 5H3zM9 20.500a1.500 1.500 0 1 0 0 .1zM17 20.500a1.500 1.500 0 1 0 0 .1z"],
+  ["Paylaş", "M18 3a3 3 0 1 1-2.400 4.800L9 10.800v2.400l6.600 3A3 3 0 1 1 15 18l-6.600-3A3 3 0 1 1 8.400 9l6.600-3A3 3 0 0 1 18 3z"],
+  ["Yaprak simgesi", "M20 3C9 3 4 9 4 15c0 1.500.4 2.800 1 4 2-3 5-5 8-6-3 2-5 4.500-6 8 .6.4 1.300.7 2 .9C17 21 21 12 20 3z"],
+  ["Gülen yüz", "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM8.500 9a1.300 1.300 0 1 0 0 .1zM15.500 9a1.300 1.300 0 1 0 0 .1zM7 14h10a5 4 0 0 1-10 0z"],
+  ["Tik çifti", "M2 12.500l1.400-1.400 4.100 4.100L5.200 17.500zM8.500 16.500L19.600 5.400 21 6.800 9.900 17.900z"],
+  ["Link", "M9 7h3v2H9a3 3 0 0 0 0 6h3v2H9A5 5 0 0 1 9 7zM15 7h-3v2h3a3 3 0 0 1 0 6h-3v2h3a5 5 0 0 0 0-10zM8 11h8v2H8z"],
 ].map(([name, d]) => ({ name, d, viewBox: [24, 24] as [number, number] }));
 
 export function vectorEl(v: Vector, size: number, color: string): El {
@@ -106,6 +138,94 @@ export const UI_KIT: { name: string; group: string; build: () => El[] }[] = [
     txt(76, 17, 220, "Elif Yılmaz", 16, "#13233f", { fontWeight: 700 }),
     txt(76, 42, 220, "Dosyayı seninle paylaştı", 14, "#6d6654"),
   ]) },
+  { name: "Anahtar (açık)", group: "Kontroller", build: () => group([
+    rect(0, 0, 64, 36, "#13233f", { radius: 18, name: "Ray" }),
+    makeEl("ellipse", { x: 32, y: 4, width: 28, height: 28, fill: solid("#fbf6ea") }),
+  ]) },
+  { name: "Etiket", group: "Kontroller", build: () => group([
+    rect(0, 0, 120, 36, "#f1d48a", { radius: 18 }),
+    txt(0, 9, 120, "Yeni", 15, "#13233f", { fontWeight: 700, align: "center" }),
+  ]) },
+  { name: "Rozet", group: "Kontroller", build: () => group([
+    makeEl("ellipse", { x: 0, y: 0, width: 28, height: 28, fill: solid("#9b3d6e") }),
+    txt(0, 6, 28, "3", 14, "#ffffff", { fontWeight: 800, align: "center" }),
+  ]) },
+  { name: "Bildirim", group: "Kontroller", build: () => group([
+    rect(0, 0, 340, 72, "#ffffff", { radius: 14, shadow }),
+    rect(0, 0, 6, 72, "#1f6f78", { radius: 3 }),
+    txt(24, 14, 300, "Tasarımın kaydedildi", 16, "#13233f", { fontWeight: 700 }),
+    txt(24, 40, 300, "Değişiklikler hesabına yazıldı.", 14, "#6d6654"),
+  ]) },
+  { name: "Seçenek düğmesi", group: "Kontroller", build: () => group([
+    makeEl("ellipse", { x: 0, y: 0, width: 28, height: 28, fill: solid("#ffffff"), stroke: "#13233f", strokeWidth: 2 }),
+    makeEl("ellipse", { x: 7, y: 7, width: 14, height: 14, fill: solid("#13233f") }),
+    txt(40, 4, 200, "Aylık ödeme", 17, "#13233f", { fontWeight: 500 }),
+  ]) },
+  { name: "İlerleme çubuğu", group: "Kontroller", build: () => group([
+    rect(0, 0, 320, 12, "#e4dcc8", { radius: 6 }),
+    rect(0, 0, 200, 12, "#d4a23f", { radius: 6 }),
+  ]) },
+  { name: "İstatistik kartı", group: "Yerleşim", build: () => group([
+    rect(0, 0, 220, 130, "#ffffff", { radius: 16, shadow }),
+    txt(20, 18, 180, "Aylık ziyaret", 14, "#6d6654", { fontWeight: 500 }),
+    txt(20, 44, 180, "12.480", 40, "#13233f", { fontFamily: "Marcellus" }),
+    txt(20, 98, 180, "+8,4% geçen aya göre", 13, "#1f6f78", { fontWeight: 700 }),
+  ]) },
+  { name: "Fiyat kartı", group: "Yerleşim", build: () => group([
+    rect(0, 0, 260, 340, "#13233f", { radius: 20 }),
+    txt(24, 28, 212, "Pro", 20, "#f1d48a", { fontWeight: 700 }),
+    txt(24, 64, 212, "₺149", 56, "#fbf6ea", { fontFamily: "Marcellus" }),
+    txt(24, 132, 212, "Sınırsız tasarım\nTüm şablonlar\nÖncelikli destek", 16, "#fbf6ea", { lineHeight: 1.9 }),
+    rect(24, 268, 212, 48, "#d4a23f", { radius: 12 }),
+    txt(24, 281, 212, "Planı seç", 16, "#13233f", { fontWeight: 800, align: "center" }),
+  ]) },
+  { name: "Ürün kartı", group: "Yerleşim", build: () => group([
+    rect(0, 0, 260, 340, "#ffffff", { radius: 16, shadow }),
+    rect(12, 12, 236, 200, "#efe5cd", { radius: 12, name: "Görsel alanı" }),
+    txt(20, 226, 220, "El yapımı çini tabak", 18, "#13233f", { fontWeight: 700 }),
+    txt(20, 256, 220, "Kütahya işi, 24 cm", 14, "#6d6654"),
+    txt(20, 292, 120, "₺890", 22, "#8a6216", { fontWeight: 800 }),
+    rect(150, 286, 94, 38, "#13233f", { radius: 10 }),
+    txt(150, 296, 94, "Ekle", 14, "#fbf6ea", { fontWeight: 700, align: "center" }),
+  ]) },
+  { name: "Giriş formu", group: "Yerleşim", build: () => group([
+    rect(0, 0, 360, 400, "#ffffff", { radius: 20, shadow }),
+    txt(28, 28, 304, "Hoş geldin", 32, "#13233f", { fontFamily: "Marcellus" }),
+    rect(28, 96, 304, 52, "#ffffff", { radius: 10, strokeWidth: 1.5, stroke: "#c9bfa6" }),
+    txt(44, 112, 272, "E-posta", 16, "#8b8577"),
+    rect(28, 164, 304, 52, "#ffffff", { radius: 10, strokeWidth: 1.5, stroke: "#c9bfa6" }),
+    txt(44, 180, 272, "Şifre", 16, "#8b8577"),
+    rect(28, 244, 304, 52, "#13233f", { radius: 12 }),
+    txt(28, 258, 304, "Giriş yap", 18, "#fbf6ea", { fontWeight: 700, align: "center" }),
+    txt(28, 328, 304, "Şifreni mi unuttun?", 14, "#8a6216", { fontWeight: 700, align: "center" }),
+  ]) },
+  { name: "Mesaj balonu", group: "Yerleşim", build: () => group([
+    rect(0, 0, 260, 64, "#efe5cd", { radius: 18 }),
+    txt(16, 12, 228, "Akşam vapuruna yetişir\nmisin?", 15, "#13233f", { lineHeight: 1.35 }),
+  ]) },
+  { name: "Başlık çubuğu", group: "Gezinme", build: () => group([
+    rect(0, 0, 390, 96, "#13233f"),
+    vec("Ok", 20, 52, 28, "#fbf6ea", { rotation: 180 }),
+    txt(0, 54, 390, "Ayarlar", 20, "#fbf6ea", { fontFamily: "Marcellus", align: "center" }),
+  ]) },
+  { name: "Yan menü", group: "Gezinme", build: () => group([
+    rect(0, 0, 240, 520, "#13233f"),
+    txt(24, 28, 190, "Üsküdar", 24, "#f1d48a", { fontFamily: "Marcellus" }),
+    rect(12, 90, 216, 44, "#1c3157", { radius: 10 }),
+    txt(28, 102, 190, "Panel", 16, "#fbf6ea", { fontWeight: 700 }),
+    txt(28, 156, 190, "Tasarımlarım", 16, "#c9bfa6"),
+    txt(28, 204, 190, "Şablonlar", 16, "#c9bfa6"),
+    txt(28, 252, 190, "Ayarlar", 16, "#c9bfa6"),
+  ]) },
+  { name: "Çerçeve: tablet", group: "Cihazlar", build: () => group([
+    rect(0, 0, 560, 760, "#13233f", { radius: 40 }),
+    rect(16, 16, 528, 728, "#ffffff", { radius: 28, name: "Ekran" }),
+  ]) },
+  { name: "Çerçeve: dizüstü", group: "Cihazlar", build: () => group([
+    rect(60, 0, 840, 520, "#13233f", { radius: 24 }),
+    rect(76, 16, 808, 488, "#ffffff", { radius: 12, name: "Ekran" }),
+    rect(0, 520, 960, 22, "#c9bfa6", { radius: 11 }),
+  ]) },
   { name: "Üst menü", group: "Gezinme", build: () => group([
     rect(0, 0, 960, 72, "#ffffff", { shadow: { ...shadow, y: 2, blur: 10, opacity: 0.08 } }),
     vec("Sivri kemer", 28, 20, 32, "#d4a23f"),
@@ -141,6 +261,12 @@ export const UI_KIT: { name: string; group: string; build: () => El[] }[] = [
 export const TEXT_STYLES: { label: string; props: Partial<El> }[] = [
   { label: "Başlık ekle", props: { text: "Altın şehir", fontFamily: "Marcellus", fontSize: 96, fontWeight: 400, width: 640 } },
   { label: "Alt başlık ekle", props: { text: "Boğaz'ın iki yakası", fontFamily: "Manrope", fontSize: 44, fontWeight: 700, width: 560 } },
+  { label: "Altın başlık", props: { text: "Altın Şehir", fontFamily: "Cinzel", fontSize: 88, fontWeight: 700, width: 700, letterSpacing: 6, fill: solid("#d4a23f") } },
+  { label: "Afiş başlığı", props: { text: "BÜYÜK GECE", fontFamily: "Anton", fontSize: 140, fontWeight: 400, width: 720, lineHeight: 1, uppercase: true } },
+  { label: "El yazısı", props: { text: "Sevgiyle", fontFamily: "Great Vibes", fontSize: 110, fontWeight: 400, width: 560 } },
+  { label: "Küçük etiket", props: { text: "YENİ KOLEKSİYON", fontFamily: "Montserrat", fontSize: 24, fontWeight: 700, width: 420, letterSpacing: 5, uppercase: true } },
+  { label: "Alıntı", props: { text: "“Deniz, şehrin en eski hikâyesidir.”", fontFamily: "Playfair Display", fontSize: 52, italic: true, width: 640, lineHeight: 1.35 } },
+  { label: "Gölgeli başlık", props: { text: "Yaz Sonu", fontFamily: "Abril Fatface", fontSize: 120, fontWeight: 400, width: 640, shadow: { x: 6, y: 8, blur: 0, color: "#13233f", opacity: 0.35 } } },
   { label: "Gövde metni ekle", props: { text: "Metnini buraya yaz.", fontFamily: "Manrope", fontSize: 24, fontWeight: 400, width: 440, lineHeight: 1.5 } },
 ];
 
@@ -150,6 +276,13 @@ export const FONT_PAIRS: { name: string; title: string; body: string }[] = [
   { name: "Afiş", title: "Bebas Neue", body: "Montserrat" },
   { name: "El yazısı", title: "Dancing Script", body: "Poppins" },
   { name: "Teknik", title: "Space Grotesk", body: "Inter" },
+  { name: "Yumuşak", title: "Fredoka", body: "Nunito" },
+  { name: "Gazete", title: "Abril Fatface", body: "Merriweather" },
+  { name: "Antik", title: "Cinzel", body: "Libre Baskerville" },
+  { name: "Modern", title: "Raleway", body: "Rubik" },
+  { name: "Retro", title: "Righteous", body: "Josefin Sans" },
+  { name: "Tabela", title: "Anton", body: "Bitter" },
+  { name: "Davetiye", title: "Great Vibes", body: "Cormorant Garamond" },
 ];
 
 export const PALETTES: { name: string; colors: string[] }[] = [
@@ -157,5 +290,19 @@ export const PALETTES: { name: string; colors: string[] }[] = [
   { name: "Erguvan baharı", colors: ["#5b1e46", "#9b3d6e", "#d987ae", "#f8e4ee", "#4f7d4a", "#27351f"] },
   { name: "Boğaz sabahı", colors: ["#0c3b46", "#1f6f78", "#7fb7b4", "#e3f1ef", "#e2a64b", "#32424a"] },
   { name: "Çini", colors: ["#14357a", "#1d7fbf", "#2bb3a8", "#f4f8fb", "#c4432b", "#101a33"] },
+  { name: "Kayısı bahçesi", colors: ["#3b2a20", "#c8693a", "#f2a65a", "#fdf0dc", "#7a8b4f", "#5e3a2b"] },
+  { name: "Lavanta", colors: ["#2d2a4a", "#6b5ca5", "#b3a7e0", "#f3f0fb", "#e58fb3", "#4b4a63"] },
+  { name: "Zeytin", colors: ["#262b1c", "#5d6b2f", "#a7b26b", "#f6f4e6", "#c9a14a", "#3b4122"] },
+  { name: "Mercan", colors: ["#2b1b25", "#d1495b", "#f4978e", "#fff1ec", "#2e86ab", "#4a2c3a"] },
+  { name: "Kış ışığı", colors: ["#10212b", "#3d6b82", "#a7c9d9", "#f4f8fa", "#e8b04a", "#2c4455"] },
+  { name: "Siyah beyaz", colors: ["#0b0b0c", "#3a3a3d", "#9a9aa0", "#f5f5f6", "#ffffff", "#d4a23f"] },
   { name: "Gece vapuru", colors: ["#070d1c", "#1c2b52", "#44598f", "#ffd27a", "#ff8f5c", "#f3f1ea"] },
+];
+
+/** Hazır renk geçişleri: [ad, başlangıç, bitiş, açı] */
+export const GRADIENTS: [string, string, string, number][] = [
+  ["Gün batımı", "#f6d488", "#c9761f", 180], ["Boğaz", "#1f6f78", "#0c3b46", 160], ["Gece", "#1c3157", "#070d1c", 160],
+  ["Erguvan", "#d987ae", "#5b1e46", 150], ["Şafak", "#ffd27a", "#ff8f5c", 135], ["Çini", "#2bb3a8", "#14357a", 140],
+  ["Zeytin", "#a7b26b", "#3b4122", 170], ["Lavanta", "#b3a7e0", "#2d2a4a", 160], ["Altın", "#f1d48a", "#d4a23f", 135],
+  ["Mercan", "#f4978e", "#d1495b", 150], ["Buz", "#f4f8fa", "#a7c9d9", 180], ["Kömür", "#3a3a3d", "#0b0b0c", 180],
 ];
