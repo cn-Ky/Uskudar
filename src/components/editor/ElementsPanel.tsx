@@ -4,8 +4,11 @@ import { Circle, Hexagon, Minus, MoveRight, Square, Star, Triangle, type LucideI
 import { PageContent } from "@/components/render/PageSvg";
 import { makeEl, solid } from "@/lib/factory";
 import { unionBounds } from "@/lib/geometry";
+import { BRAND_CATEGORIES } from "@/lib/brand-data";
+import { FRAMES, PLACEHOLDER } from "@/lib/frames";
 import { ICON_CATEGORIES } from "@/lib/icon-data";
-import { CHARTS, EMOJIS, MOTIFS, txt, vectorEl, type Vector } from "@/lib/library";
+import { STICKER_CATEGORIES } from "@/lib/sticker-data";
+import { CHARTS, MOTIFS, vectorEl, type Vector } from "@/lib/library";
 import { SHAPE_CATEGORIES } from "@/lib/shape-data";
 import { useEditor } from "@/store/editor";
 import { ColorInput } from "./controls";
@@ -22,9 +25,10 @@ export function UiPreview({ build }: { build: () => El[] }) {
 }
 
 type Item =
-  | { kind: "vec"; name: string; v: Vector; size: number; keys?: string }
+  | { kind: "vec"; name: string; v: Vector; size: number; keys?: string; color?: string }
+  | { kind: "frame"; name: string; key: string }
+  | { kind: "sticker"; name: string; id: string }
   | { kind: "group"; name: string; build: () => El[] }
-  | { kind: "emoji"; name: string; ch: string };
 interface Section { id: string; label: string; cols: number; items: Item[] }
 
 const tile = "flex aspect-square items-center justify-center rounded-lg border border-tas bg-white p-1.5 hover:border-altin hover:bg-fildisi";
@@ -66,31 +70,61 @@ export default function ElementsPanel({ unit }: { unit: number }) {
         id: `i-${c.category}`, label: `Simgeler: ${c.category}`, cols: 6,
         items: c.icons.map(([name, d, keys]) => ({ kind: "vec", name, v: { name, d, viewBox: [24, 24] }, size: unit * 0.6, keys })),
       })),
-      { id: "emoji", label: "Emoji", cols: 6, items: EMOJIS.flatMap((g) => g.items.map((ch): Item => ({ kind: "emoji", name: ch, ch }))) },
+      { id: "cerceve", label: "Fotoğraf çerçeveleri", cols: 5, items: FRAMES.map((f): Item => ({ kind: "frame", name: f.name, key: f.key })) },
+      ...STICKER_CATEGORIES.map((c): Section => ({
+        id: `k-${c.category}`, label: `Çıkartmalar: ${c.category}`, cols: 5,
+        items: c.items.map(([name, id]): Item => ({ kind: "sticker", name, id })),
+      })),
+      ...BRAND_CATEGORIES.map((c): Section => ({
+        id: `b-${c.category}`, label: `Marka logoları: ${c.category}`, cols: 6,
+        items: c.icons.map(([name, d, hex]): Item => ({ kind: "vec", name, v: { name, d, viewBox: [24, 24] }, size: unit * 0.6, color: hex, keys: "logo marka" })),
+      })),
       { id: "uskudar", label: "Üsküdar süslemeleri", cols: 4, items: MOTIFS.map((v) => ({ kind: "vec", name: v.name, v, size: unit * 1.3 })) },
     ];
   }, [unit]);
 
   function insert(it: Item) {
-    if (it.kind === "vec") st.add([vectorEl(it.v, it.size, color)]);
+    const s = useEditor.getState();
+    if (it.kind === "vec") st.add([vectorEl(it.v, it.size, it.color ?? color)]);
     else if (it.kind === "group") st.add(it.build());
-    else st.add([txt(0, 0, unit * 0.6, it.ch, unit * 0.45, "#000000", { align: "center", name: "Emoji", fontFamily: "Manrope" })]);
+    else if (it.kind === "sticker") st.add([makeEl("image", { name: it.name, src: `/stickers/${it.id}.svg`, fit: "contain", width: unit * 0.9, height: unit * 0.9 })]);
+    else {
+      // çerçeve: seçili fotoğrafa uygula, yoksa boş çerçeve ekle
+      const sel = s.selection.length === 1 ? s.design!.doc.pages[s.pageIndex].elements.find((e) => e.id === s.selection[0]) : undefined;
+      if (sel?.type === "image") { s.update([sel.id], { frame: it.key }); return; }
+      const f = FRAMES.find((x) => x.key === it.key)!;
+      const w = unit * 1.3, h = (w * f.viewBox[1]) / f.viewBox[0];
+      s.add([makeEl("image", { name: `Çerçeve: ${f.name}`, src: PLACEHOLDER, frame: it.key, width: w, height: h })]);
+    }
   }
 
   const q = query.trim().toLocaleLowerCase("tr");
   const matches = (it: Item) => it.name.toLocaleLowerCase("tr").includes(q) || (it.kind === "vec" && it.keys?.toLocaleLowerCase("tr").includes(q));
   const visible = q
-    ? [{ id: "ara", label: "Arama sonuçları", cols: 6, items: sections.filter((s) => s.id !== "emoji").flatMap((s) => s.items.filter(matches)) }]
+    ? [{ id: "ara", label: "Arama sonuçları", cols: 6, items: sections.flatMap((s) => s.items.filter(matches)) }]
     : cat === "hepsi" ? sections : sections.filter((s) => s.id === cat);
 
   const button = (it: Item, i: number) => {
     const key = `${it.name}-${i}`;
-    if (it.kind === "vec") return (
+    if (it.kind === "sticker") return (
       <button key={key} title={it.name} aria-label={it.name} className={tile} onClick={() => insert(it)}>
-        <svg viewBox={`0 0 ${it.v.viewBox[0]} ${it.v.viewBox[1]}`} className="max-h-full max-w-full" style={{ fill: color, width: it.v.viewBox[0] >= it.v.viewBox[1] ? "100%" : "auto", height: it.v.viewBox[0] >= it.v.viewBox[1] ? "auto" : "100%" }}><path d={it.v.d} /></svg>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={`/stickers/${it.id}.svg`} alt="" loading="lazy" className="h-full w-full object-contain" />
       </button>
     );
-    if (it.kind === "emoji") return <button key={key} title={it.ch} aria-label={`Emoji ${it.ch}`} className={`${tile} text-2xl`} onClick={() => insert(it)}>{it.ch}</button>;
+    if (it.kind === "frame") {
+      const f = FRAMES.find((x) => x.key === it.key)!;
+      return (
+        <button key={key} title={`${it.name} çerçevesi`} aria-label={`${it.name} çerçevesi`} className={tile} onClick={() => insert(it)}>
+          <svg viewBox={`0 0 ${f.viewBox[0]} ${f.viewBox[1]}`} className="max-h-full max-w-full" style={{ fill: "#d9cfb6" }}><path d={f.d} /></svg>
+        </button>
+      );
+    }
+    if (it.kind === "vec") return (
+      <button key={key} title={it.name} aria-label={it.name} className={tile} onClick={() => insert(it)}>
+        <svg viewBox={`0 0 ${it.v.viewBox[0]} ${it.v.viewBox[1]}`} className="max-h-full max-w-full" style={{ fill: it.color ?? color, width: it.v.viewBox[0] >= it.v.viewBox[1] ? "100%" : "auto", height: it.v.viewBox[0] >= it.v.viewBox[1] ? "auto" : "100%" }}><path d={it.v.d} /></svg>
+      </button>
+    );
     const flat = it.build();
     return (
       <button key={key} title={it.name} aria-label={it.name} className={`${tile} ${flat.length > 1 ? "aspect-auto flex-col" : ""}`} onClick={() => insert(it)}>
@@ -125,6 +159,8 @@ export default function ElementsPanel({ unit }: { unit: number }) {
           </section>
         );
       })}
+      {!q && (cat === "hepsi" || cat.startsWith("k-")) && <p className="text-[10px] text-[#6d6654]">Çıkartmalar: Twemoji (CC-BY 4.0).</p>}
+      {!q && (cat === "hepsi" || cat.startsWith("b-")) && <p className="text-[10px] text-[#6d6654]">Logolar: Simple Icons (CC0). Logolar ilgili markaların tescilli markasıdır; kullanım kurallarına uy.</p>}
       {q && !visible[0].items.length && <p className="text-sm">“{query}” için sonuç yok. Başka bir sözcük dene.</p>}
     </div>
   );

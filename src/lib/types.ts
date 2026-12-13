@@ -64,6 +64,8 @@ export interface El {
   focusX?: number; // 0..1 kırpma odağı
   focusY?: number;
   zoom?: number;
+  /** Fotoğrafın içine kırpıldığı şekil (bkz. frames.ts) */
+  frame?: string;
   filters?: Filters;
 }
 

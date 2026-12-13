@@ -1,5 +1,6 @@
 "use client";
 // Tek çizici: editör, küçük resim, sunum, paylaşım ve dışa aktarma aynı bileşeni kullanır.
+import { frameOf } from "@/lib/frames";
 import { useSyncExternalStore } from "react";
 import type { El, Page, Paint } from "@/lib/types";
 import { wrapText } from "@/lib/textLayout";
@@ -106,9 +107,13 @@ function Shape({ el, uid }: { el: El; uid: string }) {
       const zoom = el.zoom ?? 1;
       const iw = w * zoom, ih = h * zoom;
       const align = el.fit === "contain" ? "meet" : "slice";
+      const fr = frameOf(el.frame);
+      const sx = fr ? w / fr.viewBox[0] : 1, sy = fr ? h / fr.viewBox[1] : 1;
       return (
         <g clipPath={`url(#${uid}-c)`}>
-          <clipPath id={`${uid}-c`}><rect width={w} height={h} rx={Math.min(el.radius ?? 0, w / 2, h / 2)} /></clipPath>
+          <clipPath id={`${uid}-c`}>
+            {fr ? <path d={fr.d} transform={`scale(${sx} ${sy})`} /> : <rect width={w} height={h} rx={Math.min(el.radius ?? 0, w / 2, h / 2)} />}
+          </clipPath>
           <svg width={w} height={h} overflow="hidden">
             <svg
               x={(w - iw) * (el.focusX ?? 0.5)} y={(h - ih) * (el.focusY ?? 0.5)} width={iw} height={ih}
@@ -117,9 +122,9 @@ function Shape({ el, uid }: { el: El; uid: string }) {
               <image href={el.src} width="100%" height="100%" preserveAspectRatio={`xMidYMid ${align}`} />
             </svg>
           </svg>
-          {el.strokeWidth > 0 && (
-            <rect width={w} height={h} rx={el.radius ?? 0} fill="none" stroke={el.stroke} strokeWidth={el.strokeWidth * 2} />
-          )}
+          {el.strokeWidth > 0 && (fr
+            ? <path d={fr.d} transform={`scale(${sx} ${sy})`} fill="none" stroke={el.stroke} strokeWidth={(el.strokeWidth * 2) / ((sx + sy) / 2)} strokeLinejoin="round" />
+            : <rect width={w} height={h} rx={el.radius ?? 0} fill="none" stroke={el.stroke} strokeWidth={el.strokeWidth * 2} />)}
         </g>
       );
     }

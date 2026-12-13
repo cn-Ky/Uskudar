@@ -10,6 +10,8 @@ import { TEMPLATES } from "@/lib/templates";
 import { useEditor } from "@/store/editor";
 import { ColorInput, Slider } from "./controls";
 import ElementsPanel, { UiPreview } from "./ElementsPanel";
+import StockPanel from "./StockPanel";
+import { PLACEHOLDER } from "@/lib/frames";
 import type { Asset, Repo } from "@/lib/repo";
 import type { El } from "@/lib/types";
 
@@ -22,9 +24,16 @@ export type Tab = (typeof TABS)[number][0] | null;
 const Heading = ({ children }: { children: React.ReactNode }) => <h3 className="mb-2 mt-4 font-display text-sm text-lacivert first:mt-0">{children}</h3>;
 
 export function addImage(url: string, name = "Görsel") {
+  const st = useEditor.getState();
+  const d = st.design!;
+  // Boş bir fotoğraf çerçevesi seçiliyse yeni öğe eklemek yerine onu doldur
+  const sel = st.selection.length === 1 ? d.doc.pages[st.pageIndex].elements.find((e) => e.id === st.selection[0]) : undefined;
+  if (sel?.type === "image" && sel.src === PLACEHOLDER) {
+    st.update([sel.id], { src: url, name });
+    return;
+  }
   const img = new Image();
   img.onload = () => {
-    const d = useEditor.getState().design!;
     const k = Math.min(1, (d.width * 0.7) / (img.naturalWidth || 400), (d.height * 0.7) / (img.naturalHeight || 400));
     useEditor.getState().add([makeEl("image", { src: url, name, width: (img.naturalWidth || 400) * k, height: (img.naturalHeight || 400) * k })]);
   };
@@ -163,6 +172,8 @@ export default function LeftPanel({ tab, setTab, repo, assets, upload, removeAss
               <p className="my-2 text-xs text-[#6d6654]">
                 Dosyayı tuvale sürükleyebilir ya da yapıştırabilirsin. {repo.kind === "cloud" ? "Görseller hesabına kaydedilir." : "Görseller bu tarayıcıda saklanır."}
               </p>
+              <h3 className="mb-2 mt-3 font-display text-sm text-lacivert">Görsellerim</h3>
+              {!assets.length && <p className="text-xs text-[#6d6654]">Henüz görsel yüklemedin.</p>}
               <div className="grid grid-cols-2 gap-2">
                 {assets.map((a) => (
                   <div key={a.id} className="group relative">
@@ -176,6 +187,8 @@ export default function LeftPanel({ tab, setTab, repo, assets, upload, removeAss
                   </div>
                 ))}
               </div>
+              <h3 className="mb-2 mt-5 font-display text-sm text-lacivert">Stok fotoğraflar</h3>
+              <StockPanel upload={upload} />
             </>
           )}
 

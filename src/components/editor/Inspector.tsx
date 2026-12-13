@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import { ColorInput, IconButton, NumberInput, Section, Slider } from "./controls";
 import { FONT_GROUPS } from "@/lib/fonts";
+import { FRAMES, PLACEHOLDER } from "@/lib/frames";
 import { NO_FILTERS } from "@/lib/factory";
 import { toCss } from "@/lib/css";
 import { PALETTES } from "@/lib/library";
@@ -185,6 +186,11 @@ export default function Inspector() {
             <IconButton label="Kutuyu doldur" active={el.fit === "cover"} onClick={() => set({ fit: "cover" }, "fit")}>Doldur</IconButton>
             <IconButton label="Tamamını göster" active={el.fit === "contain"} onClick={() => set({ fit: "contain" }, "fit")}>Sığdır</IconButton>
           </div>
+          <select className="field" aria-label="Çerçeve şekli" value={el.frame ?? ""} onChange={(e) => set({ frame: e.target.value || undefined }, "frame")}>
+            <option value="">Çerçeve: yok (dikdörtgen)</option>
+            {FRAMES.map((fr) => <option key={fr.key} value={fr.key}>{fr.name}</option>)}
+          </select>
+          {single && el.src !== PLACEHOLDER && <button className="btn btn-line w-full !py-1 !text-xs" onClick={() => set({ src: PLACEHOLDER }, "clearimg")}>Görseli kaldır, çerçeve boş kalsın</button>}
           <Slider label="Yakınlaştır (kırp)" min={1} max={4} value={el.zoom ?? 1} onChange={(zoom) => set({ zoom }, "zoom")} />
           <Slider label="Yatay odak" min={0} max={1} value={el.focusX ?? 0.5} onChange={(focusX) => set({ focusX }, "fx")} />
           <Slider label="Dikey odak" min={0} max={1} value={el.focusY ?? 0.5} onChange={(focusY) => set({ focusY }, "fy")} />
