@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  --color-lacivert: #13233f;
+  --color-lacivert-2: #1c3157;
+  --color-lacivert-3: #2c4673;
+  --color-altin: #d4a23f;
+  --color-altin-acik: #f1d48a;
+  --color-altin-koyu: #8a6216;
+  --color-fildisi: #fbf6ea;
+  --color-kum: #efe5cd;
+  --color-tas: #ded2b6;
+  --color-erguvan: #9b3d6e;
+  --color-bogaz: #1f6f78;
+  --color-murekkep: #1d2433;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Marcellus", "Cormorant Garamond", serif;
+}
+
+html, body { background: var(--color-fildisi); color: var(--color-murekkep); }
+body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+*:focus-visible { outline: 2px solid var(--color-altin); outline-offset: 2px; }
+button { cursor: pointer; }
+button:disabled { cursor: default; opacity: 0.4; }
+
+@layer components {
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border-radius: .5rem; padding: .55rem 1rem; font-weight: 700; font-size: .875rem; white-space: nowrap; transition: background-color .15s; }
+  .btn-gold { background: var(--color-altin); color: var(--color-lacivert); }
+  .btn-gold:hover:not(:disabled) { background: var(--color-altin-acik); }
+  .btn-navy { background: var(--color-lacivert); color: var(--color-fildisi); }
+  .btn-navy:hover:not(:disabled) { background: var(--color-lacivert-3); }
+  .btn-line { border: 1px solid var(--color-tas); background: #fff; color: var(--color-murekkep); }
+  .btn-line:hover:not(:disabled) { border-color: var(--color-altin); background: var(--color-fildisi); }
+  .field { width: 100%; border: 1px solid var(--color-tas); background: #fff; border-radius: .4rem; padding: .35rem .5rem; font-size: .8125rem; min-width: 0; }
+  .field:focus { border-color: var(--color-altin); outline: none; }
+  .kemer { border-radius: 999px 999px 14px 14px; }
+}
+
+.scroll-ince { scrollbar-width: thin; scrollbar-color: var(--color-tas) transparent; }
+input[type="range"] { accent-color: var(--color-altin-koyu); }
+input[type="color"] { -webkit-appearance: none; appearance: none; border: 0; padding: 0; background: none; cursor: pointer; }
+input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+input[type="color"]::-webkit-color-swatch { border: 1px solid var(--color-tas); border-radius: 6px; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

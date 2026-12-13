@@ -1,0 +1,22 @@
+import { createServerClient } from "@supabase/ssr";
+import { cookies } from "next/headers";
+import { NextResponse, type NextRequest } from "next/server";
+
+export async function GET(request: NextRequest) {
+  const { searchParams, origin } = new URL(request.url);
+  const code = searchParams.get("code");
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (code && url && key) {
+    const store = await cookies();
+    const client = createServerClient(url, key, {
+      cookies: {
+        getAll: () => store.getAll(),
+        setAll: (list) => list.forEach(({ name, value, options }) => store.set(name, value, options)),
+      },
+    });
+    const { error } = await client.auth.exchangeCodeForSession(code);
+    if (!error) return NextResponse.redirect(`${origin}${searchParams.get("sifre") ? "/giris?sifre=yeni" : "/panel"}`);
+  }
+  return NextResponse.redirect(`${origin}/giris?hata=oturum`);
+}
