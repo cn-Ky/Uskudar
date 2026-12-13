@@ -54,3 +54,8 @@ Aynı tasarımı iki sekmede açarsan son kaydeden kazanır.
 ## Geliştirici
 
 cnKy
+
+## Öğe kütüphanesi
+- 500'den fazla simge (iş, iletişim, finans, teknoloji, ulaşım, yiyecek, sağlık, doğa, ev, alışveriş, eğlence...), 69 şekil (oklar, balonlar, rozetler, çerçeveler, geometri), 18 grafik ve şema, emoji ve Üsküdar süslemeleri; hepsi aranabilir.
+- Simgeler [Material Design Icons](https://pictogrammers.com/library/mdi/) kütüphanesinden alınmıştır (Apache-2.0).
+- Yeniden üretmek için: `node scripts/build-icons.mjs` ve `python3 scripts/build-shapes.py`. Simge listesi `scripts/icon-list.mjs` içindedir.

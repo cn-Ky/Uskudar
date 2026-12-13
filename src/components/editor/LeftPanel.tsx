@@ -2,15 +2,14 @@
 import { useEffect, useState } from "react";
 import {
   LayoutTemplate, Shapes, Type, Component, ImageUp, Brush, Layers, Palette, Eye, EyeOff, Lock, Unlock, Trash2,
-  Square, Circle, Triangle, Star, Minus, MoveRight, Hexagon,
 } from "lucide-react";
-import { PageContent, PageThumb } from "@/components/render/PageSvg";
+import { PageThumb } from "@/components/render/PageSvg";
 import { cloneDoc, linear, makeEl, solid } from "@/lib/factory";
-import { FONT_PAIRS, GRADIENTS, ICONS, MOTIFS, PALETTES, TEXT_STYLES, UI_KIT, vectorEl } from "@/lib/library";
+import { FONT_PAIRS, GRADIENTS, PALETTES, TEXT_STYLES, UI_KIT } from "@/lib/library";
 import { TEMPLATES } from "@/lib/templates";
-import { unionBounds } from "@/lib/geometry";
 import { useEditor } from "@/store/editor";
 import { ColorInput, Slider } from "./controls";
+import ElementsPanel, { UiPreview } from "./ElementsPanel";
 import type { Asset, Repo } from "@/lib/repo";
 import type { El } from "@/lib/types";
 
@@ -21,7 +20,6 @@ const TABS = [
 export type Tab = (typeof TABS)[number][0] | null;
 
 const Heading = ({ children }: { children: React.ReactNode }) => <h3 className="mb-2 mt-4 font-display text-sm text-lacivert first:mt-0">{children}</h3>;
-const tile = "flex aspect-square items-center justify-center rounded-lg border border-tas bg-white p-2 hover:border-altin hover:bg-fildisi";
 
 export function addImage(url: string, name = "Görsel") {
   const img = new Image();
@@ -31,16 +29,6 @@ export function addImage(url: string, name = "Görsel") {
     useEditor.getState().add([makeEl("image", { src: url, name, width: (img.naturalWidth || 400) * k, height: (img.naturalHeight || 400) * k })]);
   };
   img.src = url;
-}
-
-function UiPreview({ build }: { build: () => El[] }) {
-  const els = build();
-  const b = unionBounds(els);
-  return (
-    <svg viewBox={`${b.x - 8} ${b.y - 8} ${b.width + 16} ${b.height + 16}`} className="h-16 w-full" aria-hidden>
-      <PageContent page={{ id: "u", name: "", background: solid("transparent"), elements: els }} width={0} height={0} scope={`ui-${els[0].id}`} />
-    </svg>
-  );
 }
 
 export default function LeftPanel({ tab, setTab, repo, assets, upload, removeAsset }: {
@@ -124,49 +112,7 @@ export default function LeftPanel({ tab, setTab, repo, assets, upload, removeAss
             </>
           )}
 
-          {tab === "oge" && (
-            <>
-              <Heading>Temel şekiller</Heading>
-              <div className="grid grid-cols-4 gap-2">
-                {([
-                  ["Dikdörtgen", Square, () => makeEl("rect", { width: unit, height: unit })],
-                  ["Daire", Circle, () => makeEl("ellipse", { width: unit, height: unit })],
-                  ["Üçgen", Triangle, () => makeEl("polygon", { width: unit, height: unit, sides: 3 })],
-                  ["Altıgen", Hexagon, () => makeEl("polygon", { width: unit, height: unit, sides: 6 })],
-                  ["Yıldız", Star, () => makeEl("star", { width: unit, height: unit })],
-                  ["Sekizli yıldız", Star, () => makeEl("star", { name: "Sekizli yıldız", width: unit, height: unit, sides: 8 })],
-                  ["Beşgen", Hexagon, () => makeEl("polygon", { name: "Beşgen", width: unit, height: unit, sides: 5 })],
-                  ["Sekizgen", Hexagon, () => makeEl("polygon", { name: "Sekizgen", width: unit, height: unit, sides: 8 })],
-                  ["Eşkenar dörtgen", Square, () => makeEl("polygon", { name: "Eşkenar dörtgen", width: unit, height: unit, sides: 4 })],
-                  ["Yuvarlak köşeli", Square, () => makeEl("rect", { name: "Yuvarlak köşeli", width: unit * 1.3, height: unit, radius: unit * 0.18 })],
-                  ["Kapsül", Square, () => makeEl("rect", { name: "Kapsül", width: unit * 1.6, height: unit * 0.5, radius: unit * 0.25 })],
-                  ["Çok köşeli yıldız", Star, () => makeEl("star", { name: "Çok köşeli yıldız", width: unit, height: unit, sides: 12 })],
-                  ["Kesikli çizgi", Minus, () => makeEl("line", { name: "Kesikli çizgi", width: unit * 1.5, dash: 12 })],
-                  ["Çift ok", MoveRight, () => makeEl("line", { name: "Çift ok", width: unit * 1.5, arrowStart: true, arrowEnd: true })],
-                  ["Çizgi", Minus, () => makeEl("line", { width: unit * 1.5 })],
-                  ["Ok", MoveRight, () => makeEl("line", { name: "Ok", width: unit * 1.5, arrowEnd: true })],
-                ] as const).map(([name, Icon, make]) => (
-                  <button key={name} title={name} aria-label={name} className={tile} onClick={() => add(make())}><Icon size={22} /></button>
-                ))}
-              </div>
-              <Heading>Üsküdar süslemeleri</Heading>
-              <div className="grid grid-cols-3 gap-2">
-                {MOTIFS.map((v) => (
-                  <button key={v.name} title={v.name} aria-label={v.name} className={tile} onClick={() => add(vectorEl(v, unit * 1.3, "#13233f"))}>
-                    <svg viewBox={`0 0 ${v.viewBox[0]} ${v.viewBox[1]}`} className="h-full w-full fill-lacivert"><path d={v.d} /></svg>
-                  </button>
-                ))}
-              </div>
-              <Heading>Simgeler</Heading>
-              <div className="grid grid-cols-4 gap-2">
-                {ICONS.map((v) => (
-                  <button key={v.name} title={v.name} aria-label={v.name} className={tile} onClick={() => add(vectorEl(v, unit * 0.6, "#13233f"))}>
-                    <svg viewBox="0 0 24 24" className="h-6 w-6 fill-lacivert"><path d={v.d} /></svg>
-                  </button>
-                ))}
-              </div>
-            </>
-          )}
+          {tab === "oge" && <ElementsPanel unit={unit} />}
 
           {tab === "metin" && (
             <>

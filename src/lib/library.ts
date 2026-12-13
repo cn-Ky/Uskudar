@@ -1,4 +1,4 @@
-import { makeEl, solid, uid } from "./factory";
+import { linear, makeEl, solid, uid } from "./factory";
 import type { El } from "./types";
 
 export interface Vector { name: string; d: string; viewBox: [number, number]; ratio?: number }
@@ -305,4 +305,128 @@ export const GRADIENTS: [string, string, string, number][] = [
   ["Erguvan", "#d987ae", "#5b1e46", 150], ["Şafak", "#ffd27a", "#ff8f5c", 135], ["Çini", "#2bb3a8", "#14357a", 140],
   ["Zeytin", "#a7b26b", "#3b4122", 170], ["Lavanta", "#b3a7e0", "#2d2a4a", 160], ["Altın", "#f1d48a", "#d4a23f", 135],
   ["Mercan", "#f4978e", "#d1495b", 150], ["Buz", "#f4f8fa", "#a7c9d9", 180], ["Kömür", "#3a3a3d", "#0b0b0c", 180],
+];
+
+/* ------------------------------------------------------------------ */
+/* Grafikler ve iş şemaları: her biri (0,0) köşesinden başlayan gruplardır */
+/* ------------------------------------------------------------------ */
+const C = ["#13233f", "#d4a23f", "#1f6f78", "#9b3d6e", "#8a6216"];
+const pt = (cx: number, cy: number, r: number, deg: number) => [cx + r * Math.sin((deg * Math.PI) / 180), cy - r * Math.cos((deg * Math.PI) / 180)];
+/** Daire dilimi (r0 > 0 ise halka dilimi); açılar tepeden saat yönünde derece */
+function slice(cx: number, cy: number, r: number, a0: number, a1: number, r0 = 0) {
+  const [x0, y0] = pt(cx, cy, r, a0), [x1, y1] = pt(cx, cy, r, a1), large = a1 - a0 > 180 ? 1 : 0;
+  if (!r0) return `M${cx} ${cy}L${x0} ${y0}A${r} ${r} 0 ${large} 1 ${x1} ${y1}z`;
+  const [x2, y2] = pt(cx, cy, r0, a1), [x3, y3] = pt(cx, cy, r0, a0);
+  return `M${x0} ${y0}A${r} ${r} 0 ${large} 1 ${x1} ${y1}L${x2} ${y2}A${r0} ${r0} 0 ${large} 0 ${x3} ${y3}z`;
+}
+const pathEl = (d: string, w: number, h: number, color: string, p: Partial<El> = {}) =>
+  makeEl("path", { d, viewBox: [w, h], width: w, height: h, fill: solid(color), name: "Dilim", ...p });
+const pie = (size: number, hole: number, parts: number[]) => {
+  const total = parts.reduce((a, b) => a + b, 0);
+  let a = 0;
+  return parts.map((v, i) => {
+    const a1 = a + (v / total) * 360, d = slice(size / 2, size / 2, size / 2, a, a1 - 0.01, hole);
+    a = a1;
+    return pathEl(d, size, size, C[i % C.length], { name: `Dilim ${i + 1}` });
+  });
+};
+const star5 = (size: number, color: string, x: number) =>
+  makeEl("star", { x, y: 0, width: size, height: size, fill: solid(color), name: "Yıldız" });
+
+export const CHARTS: { name: string; build: () => El[] }[] = [
+  { name: "Çubuk grafik", build: () => group([
+    rect(0, 0, 320, 3, "#c9bfa6", { name: "Eksen", y: 200 } as Partial<El>),
+    ...[90, 140, 110, 180, 150].map((h, i) => rect(14 + i * 62, 200 - h, 44, h, i === 3 ? "#d4a23f" : "#13233f", { radius: 6, name: `Çubuk ${i + 1}` })),
+  ]) },
+  { name: "Yatay çubuk grafik", build: () => group([
+    ...[["Pzt", 240], ["Sal", 170], ["Çar", 210], ["Per", 120]].flatMap(([n, w], i) => [
+      txt(0, i * 48 + 8, 50, n as string, 15, "#13233f", { fontWeight: 700 }),
+      rect(56, i * 48, w as number, 32, i === 0 ? "#d4a23f" : "#13233f", { radius: 8 }),
+    ]),
+  ]) },
+  { name: "Çizgi grafik", build: () => group([
+    rect(0, 200, 320, 3, "#c9bfa6"),
+    makeEl("path", { name: "Çizgi", d: "M10 160L70 110L130 130L190 60L250 80L310 20", viewBox: [320, 200], width: 320, height: 200, fill: solid("transparent"), stroke: "#13233f", strokeWidth: 5 }),
+    ...[[10, 160], [70, 110], [130, 130], [190, 60], [250, 80], [310, 20]].map(([x, y]) => makeEl("ellipse", { x: x - 8, y: y - 8, width: 16, height: 16, fill: solid("#d4a23f"), stroke: "#13233f", strokeWidth: 3, name: "Nokta" })),
+  ]) },
+  { name: "Alan grafiği", build: () => group([
+    makeEl("path", { name: "Alan", d: "M0 200L0 140L60 100L120 120L180 50L240 70L300 20L300 200z", viewBox: [300, 200], width: 300, height: 200, fill: linear("#d4a23f", "#fbf6ea", 180), stroke: "#d4a23f", strokeWidth: 0 }),
+  ]) },
+  { name: "Pasta grafik", build: () => group(pie(220, 0, [40, 25, 20, 15])) },
+  { name: "Halka grafik", build: () => group([...pie(220, 70, [45, 30, 25]), txt(0, 88, 220, "%45", 44, "#13233f", { fontFamily: "Marcellus", align: "center" })]) },
+  { name: "İlerleme halkası", build: () => group([
+    pathEl(slice(100, 100, 100, 0, 359.9, 80), 200, 200, "#e4dcc8", { name: "Zemin" }),
+    pathEl(slice(100, 100, 100, 0, 270, 80), 200, 200, "#d4a23f", { name: "İlerleme" }),
+    txt(0, 72, 200, "75%", 52, "#13233f", { fontFamily: "Marcellus", align: "center" }),
+  ]) },
+  { name: "Gösterge (yarım)", build: () => group([
+    pathEl("M0 120A120 120 0 0 1 240 120H190A70 70 0 0 0 50 120z", 240, 120, "#e4dcc8", { name: "Zemin" }),
+    pathEl("M0 120A120 120 0 0 1 180 16L156 59A70 70 0 0 0 50 120z", 240, 120, "#1f6f78", { name: "Değer" }),
+    txt(0, 76, 240, "%68", 40, "#13233f", { fontFamily: "Marcellus", align: "center" }),
+  ]) },
+  { name: "Hedef", build: () => group([
+    makeEl("ellipse", { x: 0, y: 0, width: 220, height: 220, fill: solid("#13233f") }),
+    makeEl("ellipse", { x: 35, y: 35, width: 150, height: 150, fill: solid("#fbf6ea") }),
+    makeEl("ellipse", { x: 65, y: 65, width: 90, height: 90, fill: solid("#d4a23f") }),
+    makeEl("ellipse", { x: 92, y: 92, width: 36, height: 36, fill: solid("#13233f") }),
+  ]) },
+  { name: "Zaman çizelgesi", build: () => group([
+    rect(20, 18, 560, 4, "#c9bfa6"),
+    ...[["2023", "Kuruluş"], ["2024", "İlk ürün"], ["2025", "Büyüme"], ["2026", "Yurt dışı"]].flatMap(([y, t], i) => [
+      makeEl("ellipse", { x: 12 + i * 186, y: 8, width: 24, height: 24, fill: solid(i === 3 ? "#d4a23f" : "#13233f"), stroke: "#fbf6ea", strokeWidth: 4 }),
+      txt(i * 186 - 28, 48, 100, y as string, 22, "#13233f", { fontFamily: "Marcellus", align: "center" }),
+      txt(i * 186 - 28, 82, 100, t as string, 15, "#6d6654", { align: "center" }),
+    ]),
+  ]) },
+  { name: "Süreç akışı", build: () => group([
+    ...["Fikir", "Tasarım", "Yayın"].flatMap((t, i) => [
+      pathEl(i === 0 ? "M0 0h150l30 40-30 40H0z" : "M0 0h150l30 40-30 40H0l30-40z", 180, 80, C[i], { name: `Adım ${i + 1}`, x: i * 160 } as Partial<El>),
+      txt(i * 160 + (i === 0 ? 0 : 20), 28, 150, t, 22, "#fbf6ea", { fontWeight: 700, align: "center" }),
+    ]),
+  ]) },
+  { name: "Kontrol listesi", build: () => group([
+    ...["Tasarımı bitir", "Metinleri kontrol et", "Müşteriye gönder", "Yayına al"].flatMap((t, i) => [
+      rect(0, i * 52, 32, 32, i < 2 ? "#13233f" : "#ffffff", { radius: 8, strokeWidth: 2, stroke: "#13233f" }),
+      ...(i < 2 ? [vec("Onay", 3, i * 52 + 3, 26, "#fbf6ea")] : []),
+      txt(48, i * 52 + 5, 260, t, 20, i < 2 ? "#8b8577" : "#13233f", { fontWeight: 500 }),
+    ]),
+  ]) },
+  { name: "2×2 matris", build: () => group([
+    ...[0, 1, 2, 3].map((i) => rect((i % 2) * 154, Math.floor(i / 2) * 154, 150, 150, ["#f1d48a", "#d4a23f", "#efe5cd", "#f1d48a"][i], { radius: 14 })),
+    ...["Güçlü", "Fırsat", "Zayıf", "Tehdit"].map((t, i) => txt((i % 2) * 154, Math.floor(i / 2) * 154 + 60, 150, t, 24, "#13233f", { fontFamily: "Marcellus", align: "center" })),
+  ]) },
+  { name: "Piramit", build: () => group([
+    pathEl("M120 0L160 70H80z", 240, 70, "#d4a23f", { name: "Tepe" }),
+    pathEl("M72 78H168L208 148H32z", 240, 150, "#1f6f78", { name: "Orta", y: 0 } as Partial<El>),
+    pathEl("M24 156H216L256 226H-16z", 240, 230, "#13233f", { name: "Taban" }),
+  ].map((e, i) => ({ ...e, x: 0, y: i === 0 ? 0 : i === 1 ? 78 : 156, width: i === 2 ? 272 : 240, height: 70, viewBox: i === 0 ? [240, 70] : i === 1 ? [240, 70] : [272, 70] as [number, number], d: ["M120 0L160 70H80z", "M40 0H200L240 70H0z", "M40 0H232L272 70H0z"][i], fill: solid(["#d4a23f", "#1f6f78", "#13233f"][i]) }))) },
+  { name: "Venn şeması", build: () => group([
+    makeEl("ellipse", { x: 0, y: 0, width: 200, height: 200, fill: solid("#13233f"), opacity: 0.75 }),
+    makeEl("ellipse", { x: 120, y: 0, width: 200, height: 200, fill: solid("#d4a23f"), opacity: 0.75 }),
+    txt(10, 82, 110, "A", 36, "#fbf6ea", { fontFamily: "Marcellus", align: "center" }),
+    txt(200, 82, 110, "B", 36, "#13233f", { fontFamily: "Marcellus", align: "center" }),
+  ]) },
+  { name: "Yıldız puanı", build: () => group([0, 1, 2, 3, 4].map((i) => star5(44, i < 4 ? "#d4a23f" : "#e4dcc8", i * 52))) },
+  { name: "Tablo", build: () => group([
+    rect(0, 0, 420, 52, "#13233f", { radius: 10 }),
+    ...["Paket", "Fiyat", "Kullanıcı"].map((h, i) => txt(i * 140 + 16, 15, 120, h, 18, "#fbf6ea", { fontWeight: 700 })),
+    ...[["Başlangıç", "₺0", "1"], ["Takım", "₺99", "5"], ["Şirket", "₺299", "25"]].flatMap((r, ri) => [
+      rect(0, 56 + ri * 52, 420, 48, ri % 2 ? "#ffffff" : "#efe5cd"),
+      ...r.map((c, i) => txt(i * 140 + 16, 56 + ri * 52 + 13, 120, c, 17, "#13233f", { fontWeight: i === 0 ? 700 : 400 })),
+    ]),
+  ]) },
+  { name: "Sayaç kartı", build: () => group([
+    rect(0, 0, 200, 150, "#13233f", { radius: 20 }),
+    txt(0, 30, 200, "1.250", 60, "#d4a23f", { fontFamily: "Marcellus", align: "center" }),
+    txt(0, 105, 200, "mutlu müşteri", 18, "#fbf6ea", { align: "center" }),
+  ]) },
+];
+
+/** Emoji: metin öğesi olarak eklenir, cihazın emoji yazı tipiyle çizilir */
+export const EMOJIS: { name: string; items: string[] }[] = [
+  { name: "Yüzler", items: ["😀", "😂", "🥹", "😍", "😎", "🤩", "🥳", "😴", "🤔", "😢", "😡", "🙏", "👍", "👏", "💪", "🙌", "👋", "🤝", "✌️", "👀"] },
+  { name: "Semboller", items: ["❤️", "🧡", "💛", "💚", "💙", "💜", "🖤", "✨", "⭐", "🔥", "💯", "✅", "❌", "⚠️", "❓", "❗", "💡", "🎯", "🏆", "🚀"] },
+  { name: "Yiyecek", items: ["☕", "🍵", "🥐", "🍕", "🍔", "🍰", "🍩", "🍓", "🍎", "🍋", "🍉", "🥗", "🍷", "🍺", "🧁", "🍫"] },
+  { name: "Doğa ve seyahat", items: ["🌞", "🌙", "🌈", "🌊", "🌸", "🌷", "🌳", "🍂", "🐱", "🐶", "🦋", "🐦", "⛵", "🚢", "🚌", "✈️", "🏠", "🕌", "🏖️", "🗺️"] },
+  { name: "Kutlama ve iş", items: ["🎉", "🎊", "🎁", "🎂", "🎈", "💼", "📈", "📊", "📅", "📌", "📎", "✏️", "📚", "💻", "📱", "📷", "🎵", "🛒", "💰", "🔔"] },
 ];
