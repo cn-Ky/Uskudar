@@ -159,7 +159,7 @@ export default function Editor({ id }: { id: string }) {
     return (
       <main className="flex min-h-screen flex-col items-center justify-center gap-4 p-6 text-center">
         <p className="max-w-md">{missing}</p>
-        <Link href="/panel" className="btn btn-navy">Tasarımlarıma dön</Link>
+        <Link href="/" className="btn btn-navy">Tasarımlarıma dön</Link>
       </main>
     );
   if (!design || !repo || design.id !== id)
@@ -188,7 +188,7 @@ function Shell(p: ShellProps) {
   return (
     <div className="flex h-dvh flex-col overflow-hidden">
       <header className="flex shrink-0 items-center gap-1 border-b-2 border-altin bg-lacivert px-2 py-1.5">
-        <Link href="/panel" className="flex items-center gap-2 rounded-md p-1.5 text-fildisi hover:bg-lacivert-3" title="Tasarımlarım" aria-label="Tasarımlarıma dön">
+        <Link href="/" className="flex items-center gap-2 rounded-md p-1.5 text-fildisi hover:bg-lacivert-3" title="Tasarımlarım" aria-label="Tasarımlarıma dön">
           <Mark size={26} /><span className="hidden font-display text-lg lg:inline">Üsküdar</span>
         </Link>
         <input

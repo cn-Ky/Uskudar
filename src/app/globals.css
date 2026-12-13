@@ -17,14 +17,14 @@
   --font-display: "Marcellus", "Cormorant Garamond", serif;
 }
 
-html, body { background: var(--color-fildisi); color: var(--color-murekkep); }
+html, body { background: radial-gradient(1200px 400px at 50% -100px, #f6e7bd55, transparent), var(--color-fildisi); color: var(--color-murekkep); }
 body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 *:focus-visible { outline: 2px solid var(--color-altin); outline-offset: 2px; }
 button { cursor: pointer; }
 button:disabled { cursor: default; opacity: 0.4; }
 
 @layer components {
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border-radius: .5rem; padding: .55rem 1rem; font-weight: 700; font-size: .875rem; white-space: nowrap; transition: background-color .15s; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border-radius: .75rem; padding: .55rem 1rem; font-weight: 700; font-size: .875rem; white-space: nowrap; transition: background-color .15s; }
   .btn-gold { background: var(--color-altin); color: var(--color-lacivert); }
   .btn-gold:hover:not(:disabled) { background: var(--color-altin-acik); }
   .btn-navy { background: var(--color-lacivert); color: var(--color-fildisi); }
@@ -33,6 +33,7 @@ button:disabled { cursor: default; opacity: 0.4; }
   .btn-line:hover:not(:disabled) { border-color: var(--color-altin); background: var(--color-fildisi); }
   .field { width: 100%; border: 1px solid var(--color-tas); background: #fff; border-radius: .4rem; padding: .35rem .5rem; font-size: .8125rem; min-width: 0; }
   .field:focus { border-color: var(--color-altin); outline: none; }
+  .card { border: 1px solid var(--color-tas); background: #fff; border-radius: 1rem; box-shadow: 0 1px 2px rgba(19,35,63,.05); }
   .kemer { border-radius: 999px 999px 14px 14px; }
 }
 

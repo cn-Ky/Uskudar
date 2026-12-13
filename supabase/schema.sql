@@ -31,6 +31,12 @@ begin new.updated_at = now(); return new; end $$;
 drop trigger if exists designs_touch on public.designs;
 create trigger designs_touch before update on public.designs for each row execute function public.touch_updated_at();
 
+-- Tablo yetkileri. RLS tek başına yetmez: rolün tabloya erişim hakkı da olmalı.
+-- Bu satırlar yoksa "permission denied for table designs" (403) hatası alırsın.
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on public.designs to authenticated;
+grant select, insert, update, delete on public.design_versions to authenticated;
+
 -- Satır düzeyi güvenlik: herkes yalnızca kendi verisine erişir
 alter table public.designs enable row level security;
 alter table public.design_versions enable row level security;

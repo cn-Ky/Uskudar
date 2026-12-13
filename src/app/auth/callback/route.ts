@@ -16,7 +16,7 @@ export async function GET(request: NextRequest) {
       },
     });
     const { error } = await client.auth.exchangeCodeForSession(code);
-    if (!error) return NextResponse.redirect(`${origin}${searchParams.get("sifre") ? "/giris?sifre=yeni" : "/panel"}`);
+    if (!error) return NextResponse.redirect(`${origin}${searchParams.get("sifre") ? "/giris?sifre=yeni" : "/"}`);
   }
   return NextResponse.redirect(`${origin}/giris?hata=oturum`);
 }
